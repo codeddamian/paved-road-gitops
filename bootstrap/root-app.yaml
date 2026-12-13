@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # deleting this app also deletes what it created
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/codeddamian/paved-road-gitops.git
+    targetRevision: main                       # follow the main branch
+    path: clusters/kind-local                  # deploy what's in this folder
+    directory:
+      exclude: kind-config.yaml                # NOT a Kubernetes object, only used by `kind create cluster`
+  destination:
+    server: https://kubernetes.default.svc     # "this same cluster"
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true                              # delete things removed from Git
+      selfHeal: true
