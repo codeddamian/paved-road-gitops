@@ -41,5 +41,12 @@ The app shows the error and has no resources. Nothing reached `kube-system`:
 
 Next layers (Phase 6): RBAC, ResourceQuota/LimitRange, NetworkPolicy and Kyverno admission policies.
 
+## Project status
+| Phase | Topic | Status |
+|---|---|---|
+| 3 | GitOps bootstrap with Argo CD (app-of-apps, self-heal, AppProjects) | Done on kind |
+| 4 | Core platform add-ons (Gateway API, cert-manager, External Secrets) | Next |
+| 5+ | Sample services + CI, policy, observability, progressive delivery, Backstage | Planned |
+
 ## Decisions
 See [docs/adr](docs/adr).
